@@ -57,3 +57,22 @@ docker compose up -d --build
 
 ## 下一步真实授权
 需要取得农场服务方认可的授权 API/SDK 和回调规则，再分别实现 QQ、微信授权适配器。不要把普通 OAuth code 当作农场 Code，也不要通过截取第三方登录会话代替授权。
+
+
+## Cloudflare Workers + D1（部署准备）
+
+仓库已加入 Cloudflare Worker 入口、静态前端和 D1 初始迁移文件：
+- `wrangler.toml`
+- `src/index.js`
+- `migrations/0001_init.sql`
+- `public/index.html` 与 `public/static/`
+
+部署前必须先在 Cloudflare D1 控制台打开 `farm-code-db` 的 Console，执行 `migrations/0001_init.sql` 的全部 SQL，再部署 Worker。Worker 需要绑定名为 `DB` 的 D1 数据库以及名为 `ASSETS` 的静态资源绑定（由 wrangler.toml 配置）。
+
+可使用 Wrangler CLI：
+```bash
+npx wrangler d1 migrations apply farm-code-db --remote
+npx wrangler deploy
+```
+
+重要：当前 Worker 版本仅允许第一个账户注册为初始管理员，后续公开注册被关闭；这是避免任何访客抢先注册管理员的临时保护。尚未实现邀请制/管理员创建用户界面、登录限流、密码重置和完整安全审计。请勿公开宣传为正式安全服务。QQ/微信农场真实扫码接口仍未接入，只有取得服务方认可的授权 API/SDK 后才能实现。
