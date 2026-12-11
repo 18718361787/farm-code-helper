@@ -1,0 +1,13 @@
+services:
+  farm-code-center:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/farm.db
+    volumes:
+      - farm_data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+volumes:
+  farm_data:
