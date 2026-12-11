@@ -21,7 +21,7 @@
 <div class="qr-placeholder"><span>▦</span><small>真实扫码功能需接入获准的授权 SDK/API</small></div>
 <label>官方流程返回的 Code</label><textarea id="code" rows="3" placeholder="仅在确认授权来源可信后输入"></textarea>
 <label>账号备注（可选）</label><input id="label" placeholder="例如：我的 QQ 农场账号">
-<label>凭证加密密码</label><input id="vault-password" type="password" placeholder="建议使用独立且足够强的密码">
+<label>凭证加密密码</label><input id="vault-password" type="password" placeholder="至少 8 位，建议使用独立密码">
 <p class="hint">Code 会在浏览器内使用 AES-GCM 加密后保存。请牢记加密密码；忘记后无法恢复。当前版本不会从扫码流程自动取得 Code。</p>
 <button id="save" class="primary">加密并保存 Code</button>
 <div id="save-msg" class="message" hidden></div>
