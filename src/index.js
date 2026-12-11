@@ -57,7 +57,7 @@ async function api(request, env) {
   if (method === "POST" && path === "/api/logout") {
     const token = cookieValue(request,"farm_session");
     if (token) await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await digest(token)).run();
-    return json({ok:true},{headers:{ "set-cookie":cookie("",0) }});
+    return json({ok:true},200,{ "set-cookie":cookie("",0) });
   }
   const user = await currentUser(request,env);
   if (method === "GET" && path === "/api/me") return user ? json({logged_in:true,user:{id:user.user_id,username:user.username,role:user.role},csrf_token:user.csrf_token}) : json({logged_in:false});
