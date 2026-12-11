@@ -69,7 +69,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=async()=>{platform=b.data
 $("save").onclick=async()=>{
   const code=$("code").value.trim(),pw=$("vault-password").value;
   if(!code){msg("save-msg","请先输入 Code");return;}
-  if(pw.length<12){msg("save-msg","加密密码至少 12 位");return;}
+  if(pw.length<8){msg("save-msg","加密密码至少 8 位");return;}
   try{
     const encrypted=await encryptCode(code,pw);
     await api(`/api/credentials/${platform}`,{method:"PUT",body:JSON.stringify({...encrypted,label:$("label").value})});
