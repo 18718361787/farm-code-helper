@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7652c8"><title>Farm Code Center</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body><main class="shell">
+<header class="brand"><div class="logo">🌱</div><div><h1>Farm Code Center</h1><p>QQ 农场 · 微信农场</p></div></header>
+<section id="auth" class="panel">
+<h2>账户登录</h2><p class="sub">注册或登录后管理自己的授权资料。</p>
+<label>用户名</label><input id="username" autocomplete="username" placeholder="3–32 位用户名">
+<label>密码</label><input id="password" type="password" autocomplete="current-password" placeholder="至少 12 位">
+<div class="actions"><button id="login" class="primary">登录</button><button id="register" class="secondary">注册</button></div>
+<div id="auth-msg" class="message" hidden></div>
+</section>
+<section id="dashboard" class="panel" hidden>
+<div class="topline"><div><h2>我的授权资料</h2><p id="welcome" class="sub"></p></div><button id="logout" class="small">退出</button></div>
+<div class="tabs"><button class="tab active" data-platform="qq">QQ 农场</button><button class="tab" data-platform="wechat">微信农场</button></div>
+<div class="notice"><strong id="platform-title">QQ 农场</strong><p id="auth-status">正在检查授权配置…</p></div>
+<div class="qr-placeholder"><span>▦</span><small>真实扫码功能需接入获准的授权 SDK/API</small></div>
+<label>官方流程返回的 Code</label><textarea id="code" rows="3" placeholder="仅在确认授权来源可信后输入"></textarea>
+<label>账号备注（可选）</label><input id="label" placeholder="例如：我的 QQ 农场账号">
+<label>凭证加密密码</label><input id="vault-password" type="password" placeholder="建议使用独立且足够强的密码">
+<p class="hint">Code 会在浏览器内使用 AES-GCM 加密后保存。请牢记加密密码；忘记后无法恢复。当前版本不会从扫码流程自动取得 Code。</p>
+<button id="save" class="primary">加密并保存 Code</button>
+<div id="save-msg" class="message" hidden></div>
+<h3>我的已保存凭证</h3><div id="credentials" class="credential-list">加载中…</div>
+<section id="admin" hidden><h3>管理员面板</h3><p class="hint">管理员可查看用户和授权状态元数据；不能直接解密用户 Code。</p><div id="admin-data" class="credential-list"></div></section>
+</section>
+<footer>管理员查看的是授权状态和账号备注，不包含明文 Code。真实 QQ/微信农场授权接口仍需服务方认可的 SDK/API。</footer>
+</main><script src="/static/app.js"></script></body></html>
