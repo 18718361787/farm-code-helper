@@ -120,8 +120,8 @@ def register():
     password = data.get("password") or ""
     if len(username) < 3 or len(username) > 32:
         return jsonify(ok=False, message="用户名长度须为 3–32 位"), 400
-    if len(password) < 12:
-        return jsonify(ok=False, message="密码至少 12 位"), 400
+    if len(password) < 8:
+        return jsonify(ok=False, message="密码至少 8 位"), 400
     conn = db()
     count = conn.execute("SELECT COUNT(*) n FROM users").fetchone()["n"]
     role = "admin" if count == 0 else "user"
