@@ -1,0 +1,14 @@
+name = "farm-code-helper"
+main = "src/index.js"
+compatibility_date = "2026-12-11"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "farm-code-db"
+database_id = "dd7ac315-be9b-4476-8e59-afd6df05a60c"
+migrations_dir = "migrations"
